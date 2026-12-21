@@ -62,7 +62,7 @@
     document.documentElement.dataset.themePref = pref;
     document.documentElement.style.colorScheme = effective;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', effective === 'dark' ? '#0a1f14' : '#15803d');
+    if (meta) meta.setAttribute('content', effective === 'dark' ? '#18181b' : '#3f3f46');
   }
   function setTheme(pref) {
     storageSet(THEME_KEY, normalizeThemePref(pref));

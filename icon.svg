@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#15803d"/>
-  <circle cx="382" cy="128" r="102" fill="#f5c542" stroke="#d9a420" stroke-width="9"/>
-  <circle cx="382" cy="128" r="73" fill="none" stroke="#d9a420" stroke-width="7"/>
-  <rect x="51" y="184" width="410" height="266" rx="36" fill="#14532d"/>
-  <path d="M51 220a36 36 0 0 1 36-36h338a36 36 0 0 1 36 36v16H51z" fill="#16a34a"/>
-  <rect x="287" y="286" width="151" height="118" rx="23" fill="#f0fdf4"/>
-  <circle cx="362" cy="345" r="23" fill="#f5c542" stroke="#d9a420" stroke-width="6"/>
+  <rect width="512" height="512" fill="#3f3f46"/>
+  <circle cx="382" cy="128" r="102" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="9"/>
+  <circle cx="382" cy="128" r="73" fill="none" stroke="#a1a1aa" stroke-width="7"/>
+  <rect x="51" y="184" width="410" height="266" rx="36" fill="#18181b"/>
+  <path d="M51 220a36 36 0 0 1 36-36h338a36 36 0 0 1 36 36v16H51z" fill="#52525b"/>
+  <rect x="287" y="286" width="151" height="118" rx="23" fill="#f4f4f5"/>
+  <circle cx="362" cy="345" r="23" fill="#d4d4d8" stroke="#71717a" stroke-width="6"/>
 </svg>
