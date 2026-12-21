@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#3f3f46"/>
-  <circle cx="382" cy="128" r="102" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="9"/>
-  <circle cx="382" cy="128" r="73" fill="none" stroke="#a1a1aa" stroke-width="7"/>
-  <rect x="51" y="184" width="410" height="266" rx="36" fill="#18181b"/>
-  <path d="M51 220a36 36 0 0 1 36-36h338a36 36 0 0 1 36 36v16H51z" fill="#52525b"/>
-  <rect x="287" y="286" width="151" height="118" rx="23" fill="#f4f4f5"/>
-  <circle cx="362" cy="345" r="23" fill="#d4d4d8" stroke="#71717a" stroke-width="6"/>
+  <path d="M96 240a26 26 0 1 0 14 34" fill="none" stroke="#a1a1aa" stroke-width="11" stroke-linecap="round"/>
+  <rect x="140" y="378" width="46" height="70" rx="16" fill="#a1a1aa"/>
+  <rect x="320" y="378" width="46" height="70" rx="16" fill="#a1a1aa"/>
+  <rect x="140" y="424" width="46" height="24" rx="12" fill="#52525b"/>
+  <rect x="320" y="424" width="46" height="24" rx="12" fill="#52525b"/>
+  <ellipse cx="260" cy="288" rx="188" ry="120" fill="#d4d4d8"/>
+  <ellipse cx="235" cy="300" rx="125" ry="85" fill="#e4e4e7"/>
+  <polygon points="322,196 366,122 398,202" fill="#a1a1aa"/>
+  <polygon points="338,188 364,146 382,194" fill="#52525b"/>
+  <ellipse cx="441" cy="287" rx="43" ry="45" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="6"/>
+  <ellipse cx="434" cy="287" rx="7" ry="15" fill="#52525b"/>
+  <ellipse cx="458" cy="287" rx="7" ry="15" fill="#52525b"/>
+  <circle cx="368" cy="244" r="12" fill="#27272a"/>
+  <path d="M382 322a30 30 0 0 0 34 16" fill="none" stroke="#52525b" stroke-width="7" stroke-linecap="round"/>
+  <rect x="198" y="160" width="104" height="22" rx="11" fill="#27272a"/>
+  <circle cx="250" cy="88" r="54" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="7"/>
+  <circle cx="250" cy="88" r="36" fill="none" stroke="#a1a1aa" stroke-width="5"/>
+  <text x="250" y="110" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#52525b" text-anchor="middle">$</text>
+  <text x="232" y="340" font-family="Arial, Helvetica, sans-serif" font-size="128" font-weight="bold" fill="#3f3f46" text-anchor="middle">$</text>
 </svg>
