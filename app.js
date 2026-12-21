@@ -55,6 +55,10 @@ function normalizeData(input) {
     d.encerrada = Boolean(d.encerrada);
     d.lancarDespesa = d.lancarDespesa !== false;
     if (!Array.isArray(d.pagamentos)) d.pagamentos = [];
+    const totalParc = Math.floor(toNumber(d.totalParcelas) || 0);
+    d.totalParcelas = totalParc > 0 ? totalParc : null;
+    d.parcelasPagas = Math.max(0, Math.floor(toNumber(d.parcelasPagas) || 0));
+    if (d.totalParcelas) d.parcelasPagas = Math.min(d.parcelasPagas, d.totalParcelas);
   });
   base.budgets.forEach((b) => { b.limite = Math.abs(toNumber(b.limite) || 0); });
   return base;
@@ -453,6 +457,14 @@ function debtStatus(debt, today) {
   return { level: 'pending', label: 'Pendente', days };
 }
 
+/* Parcelas de uma dívida (opcional): total, já pagas e restantes. */
+function debtInstallments(debt) {
+  const total = Math.floor(toNumber(debt && debt.totalParcelas) || 0);
+  if (!total) return null;
+  const pagas = Math.min(total, Math.max(0, Math.floor(toNumber(debt.parcelasPagas) || 0)));
+  return { total, pagas, faltam: total - pagas };
+}
+
 function activeDebts() {
   return state.data.debts.filter((d) => !d.encerrada)
     .sort((a, b) => String(a.vencimento || '9999').localeCompare(String(b.vencimento || '9999')));
@@ -516,6 +528,18 @@ function txCard(t) {
     '</div></article>';
 }
 
+function installHtml(debt) {
+  const inst = debtInstallments(debt);
+  if (!inst) return '';
+  const pct = Math.round((inst.pagas / inst.total) * 100);
+  const texto = inst.faltam === 0
+    ? 'Todas as ' + inst.total + ' parcelas pagas'
+    : 'Faltam ' + inst.faltam + ' de ' + inst.total + ' parcelas · ' + inst.pagas +
+      (inst.pagas === 1 ? ' paga' : ' pagas');
+  return '<div class="record-meta"><strong>' + texto + '</strong></div>' +
+    '<div class="progress" aria-hidden="true"><div style="width:' + pct + '%"></div></div>';
+}
+
 function debtCard(debt) {
   const st = debtStatus(debt);
   const badgeCls = st.level === 'overdue' ? 'badge overdue' : st.level === 'soon' ? 'badge soon' :
@@ -529,6 +553,7 @@ function debtCard(debt) {
     (debt.recorrente ? ' · Todo mês' : ' · Única') +
     (debt.categoriaId ? ' · ' + escapeHtml(categoryName(debt.categoriaId)) : '') +
     (debt.formaPagamento ? ' · ' + escapeHtml(debt.formaPagamento) : '') + '</div>' +
+    installHtml(debt) +
     (last ? '<div class="record-meta">Último pagamento: ' + formatDate(last.pagoEm) +
       ' (' + formatMoney(last.valor) + ')</div>' : '') +
     (debt.observacoes ? '<div class="record-notes">' + escapeHtml(debt.observacoes) + '</div>' : '') +
@@ -1001,6 +1026,12 @@ function openDebtForm(debt) {
       fieldHtml('vencimento', 'Próximo vencimento', 'date', true, null, d.vencimento || todayISO()) +
       fieldHtml('recorrente', 'Repete todo mês', 'checkbox', false, null, debt ? d.recorrente : true,
         'Ao marcar paga, o vencimento avança um mês sozinho.') +
+      fieldHtml('totalParcelas', 'Total de parcelas (opcional)', 'number', false, null,
+        d.totalParcelas == null ? '' : d.totalParcelas,
+        'Ex.: 48. Deixe vazio se a dívida não tem número de parcelas.') +
+      fieldHtml('parcelasPagas', 'Parcelas já pagas', 'number', false, null,
+        d.parcelasPagas == null ? '' : d.parcelasPagas,
+        'Quantas parcelas você já pagou. O aplicativo mostra quantas faltam.') +
       fieldHtml('categoriaId', 'Categoria da despesa', 'select', false,
         categoryOptions('despesa', d.categoriaId, true), d.categoriaId || '') +
       fieldHtml('lancarDespesa', 'Ao marcar paga, lançar como despesa', 'checkbox', false, null,
@@ -1043,7 +1074,9 @@ function upsert(collection, id, values) {
 
 function payDebt(debt) {
   const today = todayISO();
-  const payment = { vencimento: debt.vencimento, pagoEm: today, valor: debt.valor, transacaoId: null };
+  const inst = debtInstallments(debt);
+  const payment = { vencimento: debt.vencimento, pagoEm: today, valor: debt.valor, transacaoId: null,
+    parcela: inst ? inst.pagas + 1 : null };
   if (debt.lancarDespesa && debt.categoriaId) {
     const tx = upsert('transactions', null, {
       tipo: 'despesa', categoriaId: debt.categoriaId, descricao: debt.nome,
@@ -1053,9 +1086,15 @@ function payDebt(debt) {
     payment.transacaoId = tx.id;
   }
   debt.pagamentos.push(payment);
-  if (debt.recorrente) {
+  if (inst) debt.parcelasPagas = Math.min(inst.total, inst.pagas + 1);
+  if (inst && debt.parcelasPagas >= inst.total) {
+    debt.encerrada = true;
+    showToast(debt.nome + ': última parcela paga e dívida encerrada.');
+  } else if (debt.recorrente || inst) {
     debt.vencimento = addMonthsISO(debt.vencimento || today, 1);
-    showToast(debt.nome + ' paga. Próximo vencimento: ' + formatDate(debt.vencimento) + '.');
+    showToast(debt.nome + ' paga.' + (inst
+      ? ' Faltam ' + (inst.total - debt.parcelasPagas) + ' de ' + inst.total + ' parcelas.'
+      : '') + ' Próximo vencimento: ' + formatDate(debt.vencimento) + '.');
   } else {
     debt.encerrada = true;
     showToast(debt.nome + ' paga e encerrada.');
@@ -1071,6 +1110,9 @@ function undoDebtPayment(debt) {
     state.data.transactions = state.data.transactions.filter((t) => t.id !== payment.transacaoId);
   }
   debt.encerrada = false;
+  if (debtInstallments(debt)) {
+    debt.parcelasPagas = Math.max(0, (Math.floor(toNumber(debt.parcelasPagas) || 0)) - 1);
+  }
   debt.vencimento = payment.vencimento || debt.vencimento;
   debt.updatedAt = new Date().toISOString();
   showToast('Pagamento desfeito. ' + debt.nome + ' voltou a ficar pendente.');
@@ -1251,6 +1293,13 @@ function handleSubmit(event) {
     if (!valor) { showToast('Informe um valor maior que zero.'); return; }
     const existing = form.dataset.id
       ? state.data.debts.find((d) => d.id === form.dataset.id) : null;
+    const totalParc = Math.floor(toNumber(values.totalParcelas) || 0);
+    const totalParcelas = totalParc > 0 ? totalParc : null;
+    let parcelasPagas = Math.max(0, Math.floor(toNumber(values.parcelasPagas) || 0));
+    if (totalParcelas && parcelasPagas > totalParcelas) {
+      showToast('Parcelas já pagas não pode ser maior que o total de parcelas.'); return;
+    }
+    if (!totalParcelas) parcelasPagas = 0;
     upsert('debts', form.dataset.id || null, {
       nome: values.nome || '', valor, vencimento: values.vencimento || todayISO(),
       recorrente: Boolean(form.querySelector('input[name="recorrente"]') &&
@@ -1260,7 +1309,9 @@ function handleSubmit(event) {
         form.querySelector('input[name="lancarDespesa"]').checked),
       formaPagamento: values.formaPagamento || '',
       observacoes: values.observacoes || '',
-      encerrada: existing ? existing.encerrada : false,
+      totalParcelas, parcelasPagas,
+      encerrada: totalParcelas ? parcelasPagas >= totalParcelas
+        : (existing ? existing.encerrada : false),
       pagamentos: existing ? existing.pagamentos : []
     });
     closeModal(); markChanged(); showToast('Dívida fixa salva.');
@@ -1409,6 +1460,6 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     normalizeData, emptyData, encodeBase64Utf8, decodeBase64Utf8, escapeHtml,
-    isConflictStatus, debtStatus, bolsoAlerts, addMonthsISO, toNumber, state
+    isConflictStatus, debtStatus, debtInstallments, bolsoAlerts, addMonthsISO, toNumber, state
   };
 }
