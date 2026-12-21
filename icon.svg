@@ -8,15 +8,15 @@
   <ellipse cx="260" cy="288" rx="188" ry="120" fill="#d4d4d8"/>
   <ellipse cx="235" cy="300" rx="125" ry="85" fill="#e4e4e7"/>
   <polygon points="322,196 366,122 398,202" fill="#a1a1aa"/>
-  <polygon points="338,188 364,146 382,194" fill="#52525b"/>
-  <ellipse cx="441" cy="287" rx="43" ry="45" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="6"/>
+  <polygon points="338,188 364,146 382,194" fill="#fcd34d"/>
+  <ellipse cx="441" cy="287" rx="43" ry="45" fill="#e4e4e7" stroke="#d97706" stroke-width="6"/>
   <ellipse cx="434" cy="287" rx="7" ry="15" fill="#52525b"/>
   <ellipse cx="458" cy="287" rx="7" ry="15" fill="#52525b"/>
   <circle cx="368" cy="244" r="12" fill="#27272a"/>
   <path d="M382 322a30 30 0 0 0 34 16" fill="none" stroke="#52525b" stroke-width="7" stroke-linecap="round"/>
   <rect x="198" y="160" width="104" height="22" rx="11" fill="#27272a"/>
-  <circle cx="250" cy="88" r="54" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="7"/>
-  <circle cx="250" cy="88" r="36" fill="none" stroke="#a1a1aa" stroke-width="5"/>
-  <text x="250" y="110" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#52525b" text-anchor="middle">$</text>
-  <text x="232" y="340" font-family="Arial, Helvetica, sans-serif" font-size="128" font-weight="bold" fill="#3f3f46" text-anchor="middle">$</text>
+  <circle cx="250" cy="88" r="54" fill="#facc15" stroke="#b45309" stroke-width="7"/>
+  <circle cx="250" cy="88" r="36" fill="none" stroke="#d97706" stroke-width="5"/>
+  <text x="250" y="110" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="bold" fill="#713f12" text-anchor="middle">$</text>
+  <text x="232" y="340" font-family="Arial, Helvetica, sans-serif" font-size="128" font-weight="bold" fill="#b45309" text-anchor="middle">$</text>
 </svg>

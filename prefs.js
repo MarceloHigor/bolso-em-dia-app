@@ -101,8 +101,8 @@
     const notificationOptions = {
       body: body || '',
       tag: tag || (PREFIX + '-aviso'),
-      icon: './icon.svg?v=4',
-      badge: './icon.svg?v=4',
+      icon: './icon.svg?v=5',
+      badge: './icon.svg?v=5',
       data: { url: './' }
     };
     try {

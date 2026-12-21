@@ -1,16 +1,16 @@
-const CACHE_NAME = 'bolso-shell-v4';
+const CACHE_NAME = 'bolso-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',
-  './prefs.js?v=4',
-  './app.css?v=4',
-  './app.js?v=4',
-  './manifest.webmanifest?v=4',
-  './icon.svg?v=4',
-  './icon-192.png?v=4',
-  './icon-512.png?v=4',
-  './icon-maskable-512.png?v=4',
-  './apple-touch-icon.png?v=4'
+  './prefs.js?v=5',
+  './app.css?v=5',
+  './app.js?v=5',
+  './manifest.webmanifest?v=5',
+  './icon.svg?v=5',
+  './icon-192.png?v=5',
+  './icon-512.png?v=5',
+  './icon-maskable-512.png?v=5',
+  './apple-touch-icon.png?v=5'
 ];
 
 self.addEventListener('install', (event) => {
